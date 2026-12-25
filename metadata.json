@@ -1,0 +1,6 @@
+{
+  "name": "GNEXIA",
+  "description": "English Scientific Research & Academic Mentor — Discover, Analyse, Write, and Publish across the complete academic research lifecycle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
