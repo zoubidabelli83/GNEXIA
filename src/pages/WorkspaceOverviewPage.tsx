@@ -7,6 +7,7 @@ import {
   Bot,
   ClipboardList,
   FilePenLine,
+  Files,
   FlaskConical,
   FolderKanban,
   FolderPlus,
@@ -191,6 +192,10 @@ export function WorkspaceOverviewPage() {
           title: 'Academic Writing Studio',
           desc: 'Rich editor with autosave, version history, 14 AI tools, citations, and DOCX/PDF export.',
         },
+        documents: {
+          title: 'Documents & Exports',
+          desc: 'Unified library for Writing Studio manuscripts and project documents with DOCX, PDF, and MD exports.',
+        },
         writingAssistant: {
           title: 'Scientific Writing Assistant',
           desc: '19 academic English editing actions, multilingual phrase bank, and saved revisions.',
@@ -293,6 +298,10 @@ export function WorkspaceOverviewPage() {
           title: 'Studio de rédaction',
           desc: 'Éditeur riche, sauvegarde auto, versions, 14 outils IA, citations et export DOCX/PDF.',
         },
+        documents: {
+          title: 'Documents et exports',
+          desc: 'Bibliothèque unifiée regroupant les manuscrits du Studio et les documents de projet avec export DOCX, PDF et MD.',
+        },
         writingAssistant: {
           title: 'Assistant d’écriture scientifique',
           desc: '19 actions linguistiques, banque de tournures multilingue et historique des révisions.',
@@ -394,6 +403,10 @@ export function WorkspaceOverviewPage() {
         writingStudio: {
           title: 'استوديو الكتابة الأكاديمية',
           desc: 'محرر متقدم مع الحفظ التلقائي والإصدارات و14 أداة ذكاء اصطناعي وتصدير DOCX وPDF.',
+        },
+        documents: {
+          title: 'المستندات والتصدير',
+          desc: 'مكتبة موحدة تجمع مخطوطات الاستوديو ومستندات المشاريع مع التصدير بصيغ DOCX وPDF وMD.',
         },
         writingAssistant: {
           title: 'مساعد الكتابة العلمية',
@@ -507,6 +520,13 @@ export function WorkspaceOverviewPage() {
           description: copy.modules.writingStudio.desc,
         },
         {
+          id: 'documents',
+          to: '/documents',
+          icon: Files,
+          title: copy.modules.documents.title,
+          description: copy.modules.documents.desc,
+        },
+        {
           id: 'writing-assistant',
           to: '/writing-assistant',
           icon: GraduationCap,
@@ -573,7 +593,7 @@ export function WorkspaceOverviewPage() {
       key: 'documents',
       label: copy.statDocuments,
       value: summary?.stats.documentsCreated ?? 0,
-      to: '/writing-studio',
+      to: '/documents',
     },
     {
       key: 'reviews',

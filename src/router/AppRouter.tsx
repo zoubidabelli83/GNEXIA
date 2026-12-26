@@ -27,6 +27,7 @@ import { ResearchGapPage } from '../pages/ResearchGapPage.tsx';
 import { MethodologyAssistantPage } from '../pages/MethodologyAssistantPage.tsx';
 import { LiteratureReviewPage } from '../pages/LiteratureReviewPage.tsx';
 import { WritingStudioPage } from '../pages/WritingStudioPage.tsx';
+import { DocumentsPage } from '../pages/DocumentsPage.tsx';
 import { WritingAssistantPage } from '../pages/WritingAssistantPage.tsx';
 import { JournalFinderPage } from '../pages/JournalFinderPage.tsx';
 import { ManuscriptCheckerPage } from '../pages/ManuscriptCheckerPage.tsx';
@@ -56,6 +57,7 @@ export function AppRouter() {
       item.path !== '/methodology' &&
       item.path !== '/literature-review' &&
       item.path !== '/writing-studio' &&
+      item.path !== '/documents' &&
       item.path !== '/writing-assistant' &&
       item.path !== '/journal-finder' &&
       item.path !== '/manuscript-checker' &&
@@ -245,6 +247,16 @@ export function AppRouter() {
             <ProtectedRoute>
               <WorkspaceLayout>
                 <WritingStudioPage />
+              </WorkspaceLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/documents"
+          element={
+            <ProtectedRoute>
+              <WorkspaceLayout>
+                <DocumentsPage />
               </WorkspaceLayout>
             </ProtectedRoute>
           }

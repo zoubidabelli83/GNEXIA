@@ -819,6 +819,76 @@ export async function updateDocumentForProject(
   }
 }
 
+export async function listAllProjectDocumentsForUser(userId: number) {
+  try {
+    return await db
+      .select({
+        id: projectDocuments.id,
+        projectId: projectDocuments.projectId,
+        userId: projectDocuments.userId,
+        title: projectDocuments.title,
+        docType: projectDocuments.docType,
+        content: projectDocuments.content,
+        createdAt: projectDocuments.createdAt,
+        updatedAt: projectDocuments.updatedAt,
+        projectTitle: researchProjects.title,
+      })
+      .from(projectDocuments)
+      .innerJoin(
+        researchProjects,
+        and(
+          eq(projectDocuments.projectId, researchProjects.id),
+          eq(researchProjects.userId, userId),
+        ),
+      )
+      .where(eq(projectDocuments.userId, userId))
+      .orderBy(desc(projectDocuments.updatedAt));
+  } catch (error) {
+    wrapDatabaseError('listAllProjectDocumentsForUser', error);
+  }
+}
+
+export async function getProjectDocumentByIdForUser(
+  userId: number,
+  projectId: number,
+  docId: number,
+) {
+  try {
+    const [row] = await db
+      .select({
+        id: projectDocuments.id,
+        projectId: projectDocuments.projectId,
+        userId: projectDocuments.userId,
+        title: projectDocuments.title,
+        docType: projectDocuments.docType,
+        content: projectDocuments.content,
+        createdAt: projectDocuments.createdAt,
+        updatedAt: projectDocuments.updatedAt,
+        projectTitle: researchProjects.title,
+      })
+      .from(projectDocuments)
+      .innerJoin(
+        researchProjects,
+        and(
+          eq(projectDocuments.projectId, researchProjects.id),
+          eq(researchProjects.userId, userId),
+        ),
+      )
+      .where(
+        and(
+          eq(projectDocuments.id, docId),
+          eq(projectDocuments.projectId, projectId),
+          eq(projectDocuments.userId, userId),
+        ),
+      )
+      .limit(1);
+
+    return row ?? null;
+  } catch (error) {
+    wrapDatabaseError('getProjectDocumentByIdForUser', error);
+  }
+}
+
 export async function deleteDocumentForProject(userId: number, projectId: number, docId: number) {
   try {
     const [deleted] = await db

@@ -43,6 +43,7 @@ export interface TranslationDictionary {
       literatureReviewWorkspace: string;
       readingLibrary: string;
       manuscriptEditor: string;
+      documents: string;
       citations: string;
       academicMentor: string;
       peerReview: string;
@@ -230,6 +231,7 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
         literatureReviewWorkspace: 'Literature Review',
         readingLibrary: 'Reading Library',
         manuscriptEditor: 'Writing Studio',
+        documents: 'Documents & Exports',
         citations: 'References & Citations',
         academicMentor: 'Writing Assistant',
         peerReview: 'Manuscript Checker',
@@ -482,6 +484,7 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
         literatureReviewWorkspace: 'Revue de littérature',
         readingLibrary: 'Bibliothèque de lecture',
         manuscriptEditor: 'Studio de rédaction',
+        documents: 'Documents et exports',
         citations: 'Références & Citations',
         academicMentor: 'Assistant de rédaction',
         peerReview: 'Vérificateur de manuscrit',
@@ -734,6 +737,7 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
         literatureReviewWorkspace: 'مراجعة الأدبيات',
         readingLibrary: 'مكتبة القراءة',
         manuscriptEditor: 'استوديو المخطوطات',
+        documents: 'المستندات والتصدير',
         citations: 'المراجع والاستشهادات',
         academicMentor: 'مساعد الكتابة العلمية',
         peerReview: 'مدقق المخطوطات',

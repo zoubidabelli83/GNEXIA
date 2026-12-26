@@ -7,6 +7,7 @@ export type NavIconKey =
   | 'book-open-text'
   | 'library'
   | 'file-pen-line'
+  | 'files'
   | 'quote'
   | 'graduation-cap'
   | 'shield-check'
@@ -262,6 +263,35 @@ export const WORKSPACE_NAVIGATION: NavGroupConfig[] = [
             'العناوين والقوائم والجداول وعداد الكلمات',
             '14 أداة كتابة مع معاينة قابلة للتعديل قبل الاستبدال',
             'استشهادات موثقة من المكتبة وتصدير DOCX وPDF',
+          ],
+        },
+      },
+      {
+        id: 'documents',
+        path: '/documents',
+        labelKey: 'documents',
+        icon: 'files',
+        implemented: true,
+        description: {
+          en: 'Unified library bringing together Writing Studio manuscripts and project documents with DOCX, PDF, and Markdown exports.',
+          fr: 'Bibliothèque unifiée regroupant les manuscrits du Studio et les documents de projet avec exports DOCX, PDF et Markdown.',
+          ar: 'مكتبة موحدة تجمع مخطوطات استوديو الكتابة ومستندات المشاريع مع التصدير بصيغ DOCX وPDF وMarkdown.',
+        },
+        capabilities: {
+          en: [
+            'Filter by source, type, project, and status',
+            'Authenticated DOCX, PDF, and Markdown downloads',
+            'Direct links back to Writing Studio and Projects',
+          ],
+          fr: [
+            'Filtres par source, type, projet et statut',
+            'Téléchargements authentifiés DOCX, PDF et Markdown',
+            'Liens directs vers le Studio et les projets',
+          ],
+          ar: [
+            'تصفية حسب المصدر والنوع والمشروع والحالة',
+            'تنزيلات موثقة بصيغ DOCX وPDF وMarkdown',
+            'روابط مباشرة إلى الاستوديو والمشاريع',
           ],
         },
       },

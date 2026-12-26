@@ -39,7 +39,9 @@ import {
   deleteReferenceForProject,
   deleteTaskForProject,
   duplicateProjectForUser,
+  getProjectDocumentByIdForUser,
   getProjectWorkspaceForUser,
+  listAllProjectDocumentsForUser,
   listProjectsForUser,
   updateDocumentForProject,
   updateNoteForProject,
@@ -48,6 +50,20 @@ import {
   type ListProjectsFilters,
   type ProjectSortOption,
 } from '../../db/repositories/projectRepository.ts';
+import {
+  buildDocxBuffer,
+  buildPdfBuffer,
+  plainTextToSafeHtml,
+  sanitizeDownloadFilename,
+} from '../services/documentExportService.ts';
+
+const PROJECT_DOC_TYPE_LABELS: Record<string, string> = {
+  outline: 'Outline',
+  draft: 'Draft',
+  review: 'Review',
+  submission: 'Submission',
+  other: 'Project Document',
+};
 
 export const projectRouter = Router();
 
@@ -124,6 +140,16 @@ projectRouter.post(
     const input = req.body as CreateProjectInput;
     const project = await createProjectForUser(user.id, input);
     res.status(201).json({ data: project });
+  }),
+);
+
+// Static route MUST be registered before '/:id' so 'documents' is never parsed as an ID.
+projectRouter.get(
+  '/documents/all',
+  asyncHandler(async (req: AuthRequest, res) => {
+    const user = await resolveUser(req);
+    const documents = await listAllProjectDocumentsForUser(user.id);
+    res.json({ data: documents });
   }),
 );
 
@@ -365,6 +391,65 @@ projectRouter.patch(
       throw new HttpError(404, 'Document not found.', 'DOCUMENT_NOT_FOUND');
     }
     res.json({ data: updated });
+  }),
+);
+
+projectRouter.get(
+  '/:id/documents/:docId/export',
+  asyncHandler(async (req: AuthRequest, res) => {
+    const projectId = parsePositiveId(req.params['id'], 'project identifier');
+    const docId = parsePositiveId(req.params['docId'], 'document identifier');
+    const rawFormat = req.query['format'];
+    const format =
+      rawFormat === 'docx' || rawFormat === 'pdf' || rawFormat === 'md' ? rawFormat : null;
+    if (!format) {
+      throw new HttpError(400, 'Specify export format: docx, pdf, or md.', 'INVALID_FORMAT');
+    }
+
+    const user = await resolveUser(req);
+    const doc = await getProjectDocumentByIdForUser(user.id, projectId, docId);
+    if (!doc) {
+      throw new HttpError(404, 'Document not found.', 'DOCUMENT_NOT_FOUND');
+    }
+
+    const filename = sanitizeDownloadFilename(doc.title, format);
+    if (format === 'md') {
+      const markdown = `# ${doc.title}\n\n${doc.content ?? ''}\n`;
+      const buffer = Buffer.from(markdown, 'utf-8');
+      res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.setHeader('Content-Length', String(buffer.length));
+      res.send(buffer);
+      return;
+    }
+
+    const payload = {
+      title: doc.title,
+      docTypeLabel: PROJECT_DOC_TYPE_LABELS[doc.docType] ?? 'Project Document',
+      contentHtml: plainTextToSafeHtml(doc.content ?? ''),
+      projectTitle: doc.projectTitle,
+      authorName: user.displayName,
+      updatedAt:
+        doc.updatedAt instanceof Date ? doc.updatedAt.toISOString() : String(doc.updatedAt),
+    };
+
+    if (format === 'docx') {
+      const buffer = await buildDocxBuffer(payload);
+      res.setHeader(
+        'Content-Type',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      );
+      res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+      res.setHeader('Content-Length', String(buffer.length));
+      res.send(buffer);
+      return;
+    }
+
+    const buffer = await buildPdfBuffer(payload);
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+    res.setHeader('Content-Length', String(buffer.length));
+    res.send(buffer);
   }),
 );
 

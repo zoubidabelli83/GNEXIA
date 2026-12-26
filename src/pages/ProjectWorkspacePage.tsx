@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   Archive,
   ArrowLeft,
@@ -67,6 +67,27 @@ type WorkspaceTab =
   | 'tasks'
   | 'progress';
 
+const VALID_WORKSPACE_TABS: ReadonlySet<WorkspaceTab> = new Set<WorkspaceTab>([
+  'overview',
+  'questions',
+  'objectives',
+  'gaps',
+  'literature',
+  'references',
+  'methodology',
+  'notes',
+  'documents',
+  'tasks',
+  'progress',
+]);
+
+function resolveWorkspaceTab(raw: string | null): WorkspaceTab {
+  if (raw && VALID_WORKSPACE_TABS.has(raw as WorkspaceTab)) {
+    return raw as WorkspaceTab;
+  }
+  return 'overview';
+}
+
 type PendingDelete =
   | { kind: 'project' }
   | { kind: 'archive' }
@@ -91,11 +112,21 @@ export function ProjectWorkspacePage() {
   const { locale } = useI18n();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const requestedTab = searchParams.get('tab');
 
   const [workspace, setWorkspace] = useState<ProjectWorkspaceDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('overview');
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(() =>
+    resolveWorkspaceTab(requestedTab),
+  );
+
+  useEffect(() => {
+    if (requestedTab && VALID_WORKSPACE_TABS.has(requestedTab as WorkspaceTab)) {
+      setActiveTab(requestedTab as WorkspaceTab);
+    }
+  }, [requestedTab]);
 
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [savingProject, setSavingProject] = useState(false);

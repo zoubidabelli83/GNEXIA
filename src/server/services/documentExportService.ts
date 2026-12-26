@@ -28,7 +28,7 @@ export interface ExportDocumentPayload {
   updatedAt?: string;
 }
 
-export function sanitizeDownloadFilename(title: string, ext: 'docx' | 'pdf'): string {
+export function sanitizeDownloadFilename(title: string, ext: 'docx' | 'pdf' | 'md'): string {
   const safe = title
     .normalize('NFKD')
     .replace(/[^\w\s-]/g, '')
@@ -37,6 +37,112 @@ export function sanitizeDownloadFilename(title: string, ext: 'docx' | 'pdf'): st
     .toLowerCase()
     .slice(0, 64);
   return `${safe || 'gnexia-document'}.${ext}`;
+}
+
+function escapeHtmlEntities(raw: string): string {
+  return raw
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/**
+ * Safely converts plain-text or lightweight Markdown (headings, bullet/numbered lists,
+ * blockquotes, and paragraphs/line breaks) into escaped HTML suitable for buildDocxBuffer
+ * and buildPdfBuffer without allowing arbitrary raw HTML injection.
+ */
+export function plainTextToSafeHtml(raw: string): string {
+  const normalized = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  if (!normalized.trim()) return '';
+
+  const lines = normalized.split('\n');
+  const htmlBlocks: string[] = [];
+  let paragraphLines: string[] = [];
+  let bulletItems: string[] = [];
+  let orderedItems: string[] = [];
+  let blockquoteLines: string[] = [];
+
+  const flushParagraph = () => {
+    if (paragraphLines.length === 0) return;
+    htmlBlocks.push(`<p>${paragraphLines.join('<br />')}</p>`);
+    paragraphLines = [];
+  };
+
+  const flushBullets = () => {
+    if (bulletItems.length === 0) return;
+    htmlBlocks.push(`<ul>${bulletItems.map((item) => `<li>${item}</li>`).join('')}</ul>`);
+    bulletItems = [];
+  };
+
+  const flushOrdered = () => {
+    if (orderedItems.length === 0) return;
+    htmlBlocks.push(`<ol>${orderedItems.map((item) => `<li>${item}</li>`).join('')}</ol>`);
+    orderedItems = [];
+  };
+
+  const flushBlockquote = () => {
+    if (blockquoteLines.length === 0) return;
+    htmlBlocks.push(`<blockquote>${blockquoteLines.join('<br />')}</blockquote>`);
+    blockquoteLines = [];
+  };
+
+  const flushAll = () => {
+    flushParagraph();
+    flushBullets();
+    flushOrdered();
+    flushBlockquote();
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) {
+      flushAll();
+      continue;
+    }
+
+    const headingMatch = /^(#{1,3})\s+(.+)$/.exec(trimmed);
+    if (headingMatch) {
+      flushAll();
+      const level = headingMatch[1]!.length;
+      htmlBlocks.push(`<h${level}>${escapeHtmlEntities(headingMatch[2]!.trim())}</h${level}>`);
+      continue;
+    }
+
+    const bulletMatch = /^[-*•]\s+(.+)$/.exec(trimmed);
+    if (bulletMatch) {
+      flushParagraph();
+      flushOrdered();
+      flushBlockquote();
+      bulletItems.push(escapeHtmlEntities(bulletMatch[1]!.trim()));
+      continue;
+    }
+
+    const orderedMatch = /^\d+\.\s+(.+)$/.exec(trimmed);
+    if (orderedMatch) {
+      flushParagraph();
+      flushBullets();
+      flushBlockquote();
+      orderedItems.push(escapeHtmlEntities(orderedMatch[1]!.trim()));
+      continue;
+    }
+
+    const quoteMatch = /^>\s?(.*)$/.exec(trimmed);
+    if (quoteMatch) {
+      flushParagraph();
+      flushBullets();
+      flushOrdered();
+      blockquoteLines.push(escapeHtmlEntities(quoteMatch[1]!.trim()));
+      continue;
+    }
+
+    flushBullets();
+    flushOrdered();
+    flushBlockquote();
+    paragraphLines.push(escapeHtmlEntities(line));
+  }
+
+  flushAll();
+  return htmlBlocks.join('');
 }
 
 function toDocxRuns(runs: TextRunNode[], override?: { size?: number; bold?: boolean; color?: string }): TextRun[] {

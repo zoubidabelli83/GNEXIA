@@ -6,6 +6,7 @@ import {
   ClipboardList,
   Compass,
   FilePenLine,
+  Files,
   FlaskConical,
   FolderKanban,
   GraduationCap,
@@ -41,6 +42,8 @@ function renderNavIcon(icon: NavIconKey) {
       return <Library {...props} />;
     case 'file-pen-line':
       return <FilePenLine {...props} />;
+    case 'files':
+      return <Files {...props} />;
     case 'quote':
       return <Quote {...props} />;
     case 'graduation-cap':
