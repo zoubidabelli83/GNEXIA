@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ALL_WORKSPACE_ITEMS } from '../config/navigation.ts';
 import { PublicLayout } from '../components/layout/PublicLayout.tsx';
 import { WorkspaceLayout } from '../components/layout/WorkspaceLayout.tsx';
@@ -64,6 +64,8 @@ export function AppRouter() {
       item.path !== '/admin' &&
       item.path !== '/settings' &&
       item.path !== '/workspace' &&
+      item.path !== '/workspace/discover' &&
+      item.path !== '/workspace/library' &&
       item.path !== '/workspace/settings',
   );
 
@@ -316,6 +318,14 @@ export function AppRouter() {
               </WorkspaceLayout>
             </ProtectedRoute>
           }
+        />
+        <Route
+          path="/workspace/discover"
+          element={<Navigate to="/research-gap" replace />}
+        />
+        <Route
+          path="/workspace/library"
+          element={<Navigate to="/references" replace />}
         />
         <Route
           path="/workspace/settings"

@@ -4,8 +4,6 @@ import { useI18n } from '../i18n/I18nContext.tsx';
 import type { NavItemConfig } from '../config/navigation.ts';
 import { Card } from '../components/ui/Card.tsx';
 import { Button } from '../components/ui/Button.tsx';
-import { SemanticScholarSearchPanel } from '../components/integrations/SemanticScholarSearchPanel.tsx';
-import { OrcidIntegrationCard } from '../components/integrations/OrcidIntegrationCard.tsx';
 
 interface ModuleFoundationPageProps {
   item: NavItemConfig;
@@ -59,9 +57,6 @@ export function ModuleFoundationPage({ item }: ModuleFoundationPageProps) {
           </Link>
         </div>
       </Card>
-
-      {item.id === 'literature' ? <SemanticScholarSearchPanel /> : null}
-      {item.id === 'settings' ? <OrcidIntegrationCard /> : null}
     </div>
   );
 }

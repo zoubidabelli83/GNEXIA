@@ -383,9 +383,9 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
     },
     workspace: {
       breadcrumbRoot: 'GNEXIA Workspace',
-      overviewTitle: 'Research Workspace Foundation',
+      overviewTitle: 'Research Workspace Hub',
       overviewSubtitle:
-        'This authenticated workspace connects the modular navigation shell to your PostgreSQL database. Full research modules will arrive in subsequent prompts.',
+        'Access all GNEXIA research modules, live PostgreSQL project statistics, and recent scholarly activity.',
       signInPromptTitle: 'Sign in to access your research workspace',
       signInPromptBody:
         'Authentication uses Firebase Google Sign-In and verifies ID tokens on the Node.js backend before reading or writing PostgreSQL records.',
@@ -405,7 +405,7 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
       deleteProject: 'Delete',
       emptyProjectsTitle: 'No research projects yet',
       emptyProjectsBody: 'Create your first project record to verify the end-to-end PostgreSQL persistence layer.',
-      moduleFoundationNotice: 'Foundation Route Ready',
+      moduleFoundationNotice: 'Planned Future Feature',
       modulePlannedScope: 'Planned module scope',
       returnToOverview: 'Return to Workspace Home',
       loading: 'Loading...',
@@ -635,9 +635,9 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
     },
     workspace: {
       breadcrumbRoot: 'Espace GNEXIA',
-      overviewTitle: 'Fondations de l’Espace de Recherche',
+      overviewTitle: 'Hub de l’Espace de Recherche',
       overviewSubtitle:
-        'Cet espace authentifié relie la navigation modulaire à PostgreSQL. Les modules complets seront ajoutés dans les prochains jalons.',
+        'Accédez à tous les modules GNEXIA, aux statistiques PostgreSQL en direct et à votre activité récente.',
       signInPromptTitle: 'Connectez-vous pour accéder à votre espace',
       signInPromptBody:
         'L’authentification utilise Firebase Google Sign-In et vérifie les jetons côté serveur avant tout accès à PostgreSQL.',
@@ -657,7 +657,7 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
       deleteProject: 'Supprimer',
       emptyProjectsTitle: 'Aucun projet pour le moment',
       emptyProjectsBody: 'Créez un premier projet pour valider la persistance PostgreSQL.',
-      moduleFoundationNotice: 'Route de fondation prête',
+      moduleFoundationNotice: 'Fonctionnalité future prévue',
       modulePlannedScope: 'Périmètre prévu du module',
       returnToOverview: 'Retour à l’accueil de l’espace',
       loading: 'Chargement...',
@@ -881,8 +881,9 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
     },
     workspace: {
       breadcrumbRoot: 'مساحة عمل GNEXIA',
-      overviewTitle: 'أساس مساحة العمل البحثية',
-      overviewSubtitle: 'تربط مساحة العمل الموثقة القائمة المعيارية بقاعدة بيانات PostgreSQL. ستُضاف الوحدات التفصيلية في المراحل القادمة.',
+      overviewTitle: 'مركز مساحة العمل البحثية',
+      overviewSubtitle:
+        'وصول موحد إلى جميع وحدات GNEXIA البحثية وإحصاءات PostgreSQL الحية وأحدث الأنشطة.',
       signInPromptTitle: 'سجّل الدخول للوصول إلى مساحة العمل',
       signInPromptBody: 'تعتمد المصادقة على تسجيل الدخول عبر Google والتحقق من الرمز في الخادم قبل قراءة أو كتابة بيانات PostgreSQL.',
       signInButton: 'تسجيل الدخول عبر Google',
@@ -901,7 +902,7 @@ export const translations: Record<SupportedLocale, TranslationDictionary> = {
       deleteProject: 'حذف',
       emptyProjectsTitle: 'لا توجد مشاريع بحثية بعد',
       emptyProjectsBody: 'أنشئ مشروعك الأول للتحقق من التكامل الكامل مع PostgreSQL.',
-      moduleFoundationNotice: 'المسار التأسيسي جاهز',
+      moduleFoundationNotice: 'ميزة مستقبلية مخططة',
       modulePlannedScope: 'النطاق المخطط للوحدة',
       returnToOverview: 'العودة إلى رئيسية مساحة العمل',
       loading: 'جارٍ التحميل...',

@@ -126,7 +126,7 @@ export function FeaturesPage() {
 
           <div className="pt-8 border-t border-[#DCE3EC] flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-[#4B5B70]">
-              Ready to explore the authenticated workspace foundation?
+              Ready to open your connected academic research workspace?
             </p>
             <Link to="/workspace">
               <Button variant="primary">{t.nav.getStarted}</Button>

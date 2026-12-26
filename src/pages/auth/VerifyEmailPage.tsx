@@ -100,7 +100,7 @@ export function VerifyEmailPage() {
           <div className="pt-2">
             <Link to="/workspace">
               <Button variant="primary" size="sm">
-                Go to Workspace
+                Go to Research Workspace
               </Button>
             </Link>
           </div>

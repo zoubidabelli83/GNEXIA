@@ -25,6 +25,7 @@ import { Skeleton } from '../components/ui/Skeleton.tsx';
 import { ConfirmDialog } from '../components/ui/ConfirmDialog.tsx';
 import { useToast } from '../components/ui/Toast.tsx';
 import { ArticleDetailModal } from '../components/literature/ArticleDetailModal.tsx';
+import { SemanticScholarSearchPanel } from '../components/integrations/SemanticScholarSearchPanel.tsx';
 import {
   downloadTextFile,
   formatBibtex,
@@ -68,6 +69,7 @@ export function LiteratureDiscoveryPage() {
 
   // Search controls
   const [source, setSource] = useState<'crossref' | 'openalex'>('crossref');
+  const [showSemanticScholar, setShowSemanticScholar] = useState(false);
   const [searchField, setSearchField] = useState<LiteratureSearchField>('keywords');
   const [query, setQuery] = useState('');
   const [showFilters, setShowFilters] = useState(false);
@@ -513,15 +515,16 @@ export function LiteratureDiscoveryPage() {
           {/* Primary Search & Source Panel */}
           <Card padding="lg" surface="white" className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="flex items-center gap-2" role="group" aria-label="Scholarly source">
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Scholarly source">
                 <button
                   type="button"
                   onClick={() => {
+                    setShowSemanticScholar(false);
                     setSource('crossref');
                     if (results) executeSearch(1, 'crossref');
                   }}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-md border transition-colors cursor-pointer ${
-                    source === 'crossref'
+                    !showSemanticScholar && source === 'crossref'
                       ? 'bg-[#10253F] text-white border-[#10253F]'
                       : 'bg-white text-[#4B5B70] border-[#DCE3EC] hover:border-[#244C75]'
                   }`}
@@ -531,16 +534,28 @@ export function LiteratureDiscoveryPage() {
                 <button
                   type="button"
                   onClick={() => {
+                    setShowSemanticScholar(false);
                     setSource('openalex');
                     if (results) executeSearch(1, 'openalex');
                   }}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-md border transition-colors cursor-pointer ${
-                    source === 'openalex'
+                    !showSemanticScholar && source === 'openalex'
                       ? 'bg-[#10253F] text-white border-[#10253F]'
                       : 'bg-white text-[#4B5B70] border-[#DCE3EC] hover:border-[#244C75]'
                   }`}
                 >
                   OpenAlex API
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSemanticScholar(true)}
+                  className={`px-3.5 py-1.5 text-xs font-semibold rounded-md border transition-colors cursor-pointer ${
+                    showSemanticScholar
+                      ? 'bg-[#10253F] text-white border-[#10253F]'
+                      : 'bg-white text-[#4B5B70] border-[#DCE3EC] hover:border-[#244C75]'
+                  }`}
+                >
+                  Semantic Scholar
                 </button>
               </div>
               <p className="text-xs text-[#64748B]">
@@ -548,6 +563,8 @@ export function LiteratureDiscoveryPage() {
               </p>
             </div>
 
+            {!showSemanticScholar ? (
+            <>
             <form onSubmit={handleSearchSubmit} className="space-y-3">
               <div className="flex flex-col md:flex-row gap-3">
                 <select
@@ -707,7 +724,30 @@ export function LiteratureDiscoveryPage() {
               </Button>
             </form>
             {doiError ? <ErrorBanner message={doiError} onDismiss={() => setDoiError(null)} /> : null}
+            </>
+            ) : null}
           </Card>
+
+          {showSemanticScholar ? (
+            firebaseUser ? (
+              <SemanticScholarSearchPanel />
+            ) : (
+              <Card padding="lg" surface="white" className="space-y-3 max-w-lg">
+                <h2 className="text-base font-semibold text-[#10253F]">
+                  Sign in to search Semantic Scholar
+                </h2>
+                <p className="text-sm text-[#4B5B70]">
+                  Authenticated access is required for Semantic Scholar queries. Crossref and OpenAlex remain available without signing in.
+                </p>
+                <Link to="/login" state={{ from: '/literature' }}>
+                  <Button variant="primary" size="sm">
+                    Sign in
+                  </Button>
+                </Link>
+              </Card>
+            )
+          ) : (
+          <>
 
           {/* Error Banner with Retry */}
           {searchError ? (
@@ -977,9 +1017,11 @@ export function LiteratureDiscoveryPage() {
           ) : (
             <EmptyState
               icon={<Search className="w-5 h-5" aria-hidden="true" />}
-              title="Search Crossref or OpenAlex"
+              title="Search Crossref, OpenAlex, or Semantic Scholar"
               description="Enter keywords, an exact title, an author, a journal, a year, or a DOI above to retrieve real scholarly records from live APIs."
             />
+          )}
+          </>
           )}
         </div>
       ) : !firebaseUser ? (

@@ -140,36 +140,6 @@ export const WORKSPACE_NAVIGATION: NavGroupConfig[] = [
     key: 'research',
     items: [
       {
-        id: 'discover',
-        path: '/workspace/discover',
-        labelKey: 'topicDiscovery',
-        icon: 'compass',
-        implemented: false,
-        plannedPrompt: 'Future Module',
-        description: {
-          en: 'Structured research question refinement, scope definition, and novelty mapping.',
-          fr: 'Affinement structuré de la question de recherche, cadrage et cartographie du domaine.',
-          ar: 'صياغة الأسئلة البحثية وتحديد النطاق ورسم خرائط الفجوات العلمية.',
-        },
-        capabilities: {
-          en: [
-            'Research question formulation workflows',
-            'Controlled keyword and MeSH taxonomy expansion',
-            'PostgreSQL-backed research brief templates',
-          ],
-          fr: [
-            'Flux de formulation des questions de recherche',
-            'Expansion de mots-clés contrôlés',
-            'Modèles de notes de cadrage persistés en base',
-          ],
-          ar: [
-            'مسارات صياغة الأسئلة البحثية',
-            'توسيع الكلمات المفتاحية العلمية',
-            'قوالب ملخصات بحثية محفوظة في قاعدة البيانات',
-          ],
-        },
-      },
-      {
         id: 'research-gap',
         path: '/research-gap',
         labelKey: 'researchGap',
@@ -210,9 +180,9 @@ export const WORKSPACE_NAVIGATION: NavGroupConfig[] = [
         icon: 'book-open-text',
         implemented: true,
         description: {
-          en: 'Live Crossref and OpenAlex scholarly search, DOI resolution, citation export, and project library sync.',
-          fr: 'Recherche Crossref et OpenAlex en direct, résolution DOI, export de citations et synchronisation projet.',
-          ar: 'بحث مباشر في Crossref وOpenAlex وحل معرفات DOI وتصدير الاستشهادات وربط المشاريع.',
+          en: 'Live Crossref, OpenAlex, and Semantic Scholar search, DOI resolution, citation export, and project library sync.',
+          fr: 'Recherche Crossref, OpenAlex et Semantic Scholar en direct, résolution DOI, export de citations et synchronisation projet.',
+          ar: 'بحث مباشر في Crossref وOpenAlex وSemantic Scholar وحل معرفات DOI وتصدير الاستشهادات وربط المشاريع.',
         },
         capabilities: {
           en: [
@@ -258,36 +228,6 @@ export const WORKSPACE_NAVIGATION: NavGroupConfig[] = [
             'منشئ استراتيجيات البحث البوليانية وسجلها',
             'فرز من 7 مراحل مع اعتماد القرار النهائي للباحث',
             'استخلاص البيانات والتركيب وحسابات PRISMA الفعلية',
-          ],
-        },
-      },
-      {
-        id: 'library',
-        path: '/workspace/library',
-        labelKey: 'readingLibrary',
-        icon: 'library',
-        implemented: false,
-        plannedPrompt: 'Future Module',
-        description: {
-          en: 'Organized paper collections, reading notes, and structured metadata tagging.',
-          fr: 'Collections d’articles, notes de lecture et métadonnées structurées.',
-          ar: 'مجموعات الأوراق البحثية وملاحظات القراءة وتصنيف البيانات الوصفية.',
-        },
-        capabilities: {
-          en: [
-            'Persistent DOI and metadata catalog',
-            'Cross-linked reading annotations',
-            'Exportable BibTeX and RIS bibliographies',
-          ],
-          fr: [
-            'Catalogue persistant DOI et métadonnées',
-            'Annotations de lecture interconnectées',
-            'Export bibliographique BibTeX et RIS',
-          ],
-          ar: [
-            'فهرس دائم لمعرفات DOI والبيانات الوصفية',
-            'ملاحظات قراءة مترابطة',
-            'تصدير المراجع بصيغ BibTeX وRIS',
           ],
         },
       },
@@ -457,7 +397,7 @@ export const WORKSPACE_NAVIGATION: NavGroupConfig[] = [
         labelKey: 'supervision',
         icon: 'users',
         implemented: false,
-        plannedPrompt: 'Future Module',
+        plannedPrompt: 'Future Feature',
         description: {
           en: 'Advisor-student cohort tracking, milestone approvals, and institutional governance.',
           fr: 'Suivi de cohortes encadrants-étudiants, validation de jalons et gouvernance.',
