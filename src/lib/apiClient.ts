@@ -16,6 +16,11 @@ export class ApiClientError extends Error {
   }
 }
 
+function buildApiUrl(path: string): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${clientEnv.apiBaseUrl}${normalizedPath}`;
+}
+
 async function parseResponse<T>(res: Response): Promise<T> {
   const contentType = res.headers.get('content-type') ?? '';
   const isJson = contentType.includes('application/json');
@@ -30,11 +35,22 @@ async function parseResponse<T>(res: Response): Promise<T> {
         payload.details,
       );
     }
+    if (res.status === 404) {
+      throw new ApiClientError(
+        'API endpoint not found (404). Verify that the backend service is deployed and VITE_API_BASE_URL is configured.',
+        res.status,
+        'API_UNREACHABLE',
+      );
+    }
     throw new ApiClientError(`Request failed with status ${res.status}`, res.status);
   }
 
   if (!isJson) {
-    throw new ApiClientError('Unexpected server response format.', res.status);
+    throw new ApiClientError(
+      'Unexpected server response format (expected JSON). Verify VITE_API_BASE_URL points to the GNEXIA backend API.',
+      res.status,
+      'INVALID_API_RESPONSE',
+    );
   }
 
   return (await res.json()) as T;
@@ -45,7 +61,7 @@ export async function publicRequest<T>(path: string, init: RequestInit = {}): Pr
   if (typeof init.body === 'string' && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
-  const response = await fetch(`${clientEnv.apiBaseUrl}${path}`, {
+  const response = await fetch(buildApiUrl(path), {
     ...init,
     headers,
   });
@@ -53,6 +69,6 @@ export async function publicRequest<T>(path: string, init: RequestInit = {}): Pr
 }
 
 export async function authenticatedRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const response = await authFetch(`${clientEnv.apiBaseUrl}${path}`, init);
+  const response = await authFetch(buildApiUrl(path), init);
   return parseResponse<T>(response);
 }

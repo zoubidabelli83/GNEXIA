@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+.env.*
+coverage
+*.log
+.DS_Store
+scripts
+vercel.json
